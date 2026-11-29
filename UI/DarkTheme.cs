@@ -88,10 +88,7 @@ internal static class DarkTheme
                     button.FlatAppearance.MouseDownBackColor = ButtonPressed;
                     break;
                 case CheckBox checkBox:
-                    checkBox.FlatStyle = FlatStyle.Flat;
-                    checkBox.FlatAppearance.BorderColor = Border;
-                    checkBox.FlatAppearance.CheckedBackColor = FieldBackground;
-                    checkBox.FlatAppearance.MouseOverBackColor = ButtonHover;
+                    // Windows draws the box itself, with the same blue tick as in light mode.
                     // WinForms draws a disabled box's text embossed, which blurs on a dark background: plain grey instead.
                     checkBox.Paint += (_, e) => RedrawDisabledText(checkBox, e.Graphics);
                     break;
